@@ -753,13 +753,13 @@ async function shareToSocial() {
   try {
     const res = await fetch(lastDataURL);
     const blob = await res.blob();
-    const file = new File([blob], 'my-polaroid-character.jpg', { type: 'image/jpeg' });
+    const file = new File([blob], 'myMippie.jpg', { type: 'image/jpeg' });
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         files: [file],
         title: 'My Mippie',
-        text: 'Check out my Mippie. Dress up game on Sapphirerose333.com!',
+        text: 'Check out my Mippie. Play the Dress up game on Sapphirerose333.com!',
       });
     } else {
       downloadFinalImage();
