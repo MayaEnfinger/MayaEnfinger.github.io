@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mippie's Dress Up</title>
+    <link rel="preload" as="image" href="assets/ui/body_pattern.JPG" />
+  <link rel="preload" as="image" href="assets/ui/frames/frame_intro.PNG" />
+  <link rel="preload" as="image" href="assets/ui/intro_photo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Press-play intro screen -->
+  <div id="intro-screen">
+    <div id="intro-polaroid">
+      <div id="intro-photo-window">
+        <img src="assets/ui/intro_photo.JPG" alt="" onerror="this.style.display='none'" />
+      </div>
+            <img id="intro-frame" src="assets/ui/frames/frame_intro.PNG" alt="" />
+      <img id="intro-frame-signed" src="assets/ui/frames/frame_01.PNG" alt="" />
+       <img id="intro-title" src="assets/ui/title_02.PNG" alt="Game title" />
+      <img id="intro-credit" src="assets/ui/illustrated_by.png" alt="Illustrated by Sapphire Rose" />
+    
+    </div>
+  </div>
+<div id="app">
+
+  <header>
+      <a id="exit-door" href="../MippiesDressUp.html" title="Back to Sapphire Rose" aria-label="Back to the Sapphire Rose website">
+      <img src="assets/ui/actions/exit_door.png" alt="" onerror="this.replaceWith('← Back')" />
+    </a>
+     <h1><img id="title-img" src="assets/ui/title.png" alt="Game title" /></h1>
+  </header>
+
+  <main>
+
+    <!-- LEFT: Character + action buttons -->
+    <div id="character-area">
+      <div id="character-stage">
+        <img id="layer-bg"            class="layer hidden" src="" alt="" />
+       <img id="layer-hairback"      class="layer hidden" src="" alt="" />
+        <img id="layer-wings"         class="layer hidden" src="" alt="" />
+        <img id="layer-skin"          class="layer hidden" src="" alt="" />
+        <img id="layer-base"          class="layer" src="assets/basecharacter_01.png" alt="character" />
+        <img id="layer-blush"         class="layer hidden" src="" alt="" />
+        <img id="layer-eyes"          class="layer" src="assets/eyes_01.png" alt="" />
+        <img id="layer-underwear-bot" class="layer" src="assets/underwear/under_bottom.PNG" alt="" />
+        <img id="layer-underwear-top" class="layer" src="assets/underwear/under_top.PNG" alt="" />
+        <img id="layer-pants"         class="layer hidden" src="" alt="" />
+        <img id="layer-shoes"         class="layer hidden" src="" alt="" />
+        <img id="layer-skirt"         class="layer hidden" src="" alt="" />
+        <img id="layer-dress"         class="layer hidden" src="" alt="" />
+        <img id="layer-top"           class="layer hidden" src="" alt="" />
+        <img id="layer-hair"          class="layer hidden" src="" alt="" />
+        <img id="layer-streak"        class="layer hidden" src="" alt="" />
+        <img id="layer-hairaccessory" class="layer hidden" src="" alt="" />
+        <img id="layer-earrings"      class="layer hidden" src="" alt="" />
+        <img id="layer-helditem"      class="layer hidden" src="" alt="" />
+
+        <!-- Quiet corner "boba" support button — links out to Ko-fi.
+             Replace YOUR_KOFI_USERNAME below once ready, and drop your
+             boba icon PNG at assets/ui/boba.png. -->
+<a class="boba-btn" href="https://ko-fi.com/sapphirerose333" target="_blank" rel="noopener" title="Buy me a boba" data-html2canvas-ignore="true">
+  <img src="assets/ui/actions/kofiboba.png" alt="Support on Ko-fi" />
+</a>
+ </div>
+
+      <div id="action-buttons">
+        <button class="action-btn" data-tip="Reset" onclick="resetAll()">
+          <img src="assets/ui/actions/reset.png" alt="Reset" />
+        </button>
+        <button class="action-btn" data-tip="Randomize Outfit" onclick="randomizeAll()">
+          <img src="assets/ui/actions/randomize.png" alt="Randomize Outfit" />
+        </button>
+      <button class="action-btn" data-tip="Share to Socials" onclick="openShareModal()">
+  <img src="assets/ui/actions/save.png" alt="Share" />
+</button>
+      </div>
+    </div>
+<!-- Panel collapse handle — sits centered on the left edge of the
+     tabs strip. Swap the <span class="toggle-icon">◀</span> below
+     for <img src="assets/ui/handle.png" alt="Toggle Closet" /> once
+     you have the illustrated drawer-handle PNG; the CSS already has
+     a .toggle-icon img rule ready to size it. -->
+<button id="collapse-toggle-btn" onclick="togglePanelCollapse()" data-tip="Close Closet">
+  <span class="toggle-icon">◀</span>
+</button>
+    <!-- MIDDLE: Vertical Tab Strip -->
+    <div id="tabs">
+      <button class="tab active" data-label="Background"           onclick="showCategory('bg',       this)"><img src="assets/ui/tabs/tab_background.png" alt="Background" /></button>
+      <button class="tab"        data-label="Skin"                 onclick="showCategory('skin',     this)"><img src="assets/ui/tabs/tab_skins.png" alt="Skin" /></button>
+      <button class="tab"        data-label="Eyes & Blush"         onclick="showCategory('face',     this)"><img src="assets/ui/tabs/tab_eyes.png" alt="Eyes & Blush" /></button>
+      <button class="tab"        data-label="Dresses"              onclick="showCategory('dresses',  this)"><img src="assets/ui/tabs/tab_dress.png" alt="Dresses" /></button>
+      <button class="tab"        data-label="Tops"                 onclick="showCategory('tops',     this)"><img src="assets/ui/tabs/tab_tops.png" alt="Tops" /></button>
+      <button class="tab"        data-label="Bottoms"              onclick="showCategory('bottoms',  this)"><img src="assets/ui/tabs/tab_bottoms.png" alt="Bottoms" /></button>
+      <button class="tab"        data-label="Shoes"                onclick="showCategory('shoes',    this)"><img src="assets/ui/tabs/tab_shoes.png" alt="Shoes" /></button>
+      <button class="tab"        data-label="Hair Color & Streaks" onclick="showCategory('streaks',  this)"><img src="assets/ui/tabs/tab_hair.png" alt="Hair Color & Streaks" /></button>
+      <button class="tab"        data-label="Hair Accessories"     onclick="showCategory('hair',     this)"><img src="assets/ui/tabs/tab_hairaccessory.png" alt="Hair Accessories" /></button>
+      <button class="tab"        data-label="Earrings"             onclick="showCategory('earrings', this)"><img src="assets/ui/tabs/tab_earrings.png" alt="Earrings" /></button>
+      <button class="tab"        data-label="Wings"                onclick="showCategory('wings',    this)"><img src="assets/ui/tabs/tab_wings.png" alt="Wings" /></button>
+      <button class="tab"        data-label="Boba"                 onclick="showCategory('helditem', this)"><img src="assets/ui/tabs/tab_boba.png" alt="Boba" /></button>
+    </div>
+
+    <!-- RIGHT: Scrollable Item Panel -->
+    <div id="panel">
+
+      <!-- Background -->
+      <div id="category-bg" class="category-panel">
+        <div class="section-label-row">
+  <p class="section-label">Background Color</p>
+  <div class="section-btn-group">
+    <button class="section-dice-btn" onclick="randomizeBgColor()" title="Random background color">
+      <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+    </button>
+    <button class="section-none-btn" onclick="resetBgColor()" title="Reset background color">
+      <img src="assets/ui/actions/reset.png" alt="None" />
+    </button>
+  </div>
+</div>
+        <div id="bg-grid">
+          <div class="bg-card swatch selected" style="background:#fce7f3; border-color:#be185d;" onclick="selectBg('color','#fce7f3',this)"></div>
+          <div class="bg-card swatch" style="background:#f884bf;"  onclick="selectBg('color','#f884bf', this)"></div>
+          <div class="bg-card swatch" style="background:#84f8bd;"  onclick="selectBg('color','#84f8bd', this)"></div>
+          <div class="bg-card swatch" style="background:#8485f8;"  onclick="selectBg('color','#8485f8', this)"></div>
+          <div class="bg-card swatch" style="background:#f8f784;"  onclick="selectBg('color','#f8f784', this)"></div>
+        
+        </div>
+        <div class="section-label-row">
+          <p class="section-label">Backgrounds</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeBg()" title="Random scene">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearBg()" title="No scene">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="bg-scenes">
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_01.JPG',this)"><img src="assets/backgrounds/background_01.JPG" alt="Background 01" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_02.JPG',this)"><img src="assets/backgrounds/background_02.JPG" alt="Background 02" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_03.JPG',this)"><img src="assets/backgrounds/background_03.JPG" alt="Background 03" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_04.JPG',this)"><img src="assets/backgrounds/background_04.JPG" alt="Background 04" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_05.JPG',this)"><img src="assets/backgrounds/background_05.JPG" alt="Background 05" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_06.JPG',this)"><img src="assets/backgrounds/background_06.JPG" alt="Background 06" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_07.JPG',this)"><img src="assets/backgrounds/background_07.JPG" alt="Background 07" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_08.JPG',this)"><img src="assets/backgrounds/background_08.JPG" alt="Background 08" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_09.JPG',this)"><img src="assets/backgrounds/background_09.JPG" alt="Background 09" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_10.JPG',this)"><img src="assets/backgrounds/background_10.JPG" alt="Background 10" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_11.JPG',this)"><img src="assets/backgrounds/background_11.JPG" alt="Background 11" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_12.JPG',this)"><img src="assets/backgrounds/background_12.JPG" alt="Background 12" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_13.JPG',this)"><img src="assets/backgrounds/background_13.JPG" alt="Background 13" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_14.JPG',this)"><img src="assets/backgrounds/background_14.JPG" alt="Background 14" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_15.JPG',this)"><img src="assets/backgrounds/background_15.JPG" alt="Background 15" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_16.JPG',this)"><img src="assets/backgrounds/background_16.JPG" alt="Background 16" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_17.JPG',this)"><img src="assets/backgrounds/background_17.JPG" alt="Background 17" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_18.JPG',this)"><img src="assets/backgrounds/background_18.JPG" alt="Background 18" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_19.JPG',this)"><img src="assets/backgrounds/background_19.JPG" alt="Background 19" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_20.JPG',this)"><img src="assets/backgrounds/background_20.JPG" alt="Background 20" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_21.JPG',this)"><img src="assets/backgrounds/background_21.JPG" alt="Background 21" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_22.JPG',this)"><img src="assets/backgrounds/background_22.JPG" alt="Background 22" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_23.JPG',this)"><img src="assets/backgrounds/background_23.JPG" alt="Background 23" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_24.JPG',this)"><img src="assets/backgrounds/background_24.JPG" alt="Background 24" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_25.JPG',this)"><img src="assets/backgrounds/background_25.JPG" alt="Background 25" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_26.JPG',this)"><img src="assets/backgrounds/background_26.JPG" alt="Background 26" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_27.JPG',this)"><img src="assets/backgrounds/background_27.JPG" alt="Background 27" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_28.JPG',this)"><img src="assets/backgrounds/background_28.JPG" alt="Background 28" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_29.JPG',this)"><img src="assets/backgrounds/background_29.JPG" alt="Background 29" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_30.JPG',this)"><img src="assets/backgrounds/background_30.JPG" alt="Background 30" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_31.JPG',this)"><img src="assets/backgrounds/background_31.JPG" alt="Background 31" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_32.JPG',this)"><img src="assets/backgrounds/background_32.JPG" alt="Background 32" /></div>
+          <div class="item-card" onclick="selectBg('image','assets/backgrounds/background_33.JPG',this)"><img src="assets/backgrounds/background_33.JPG" alt="Background 33" /></div>
+        </div>
+      </div>
+
+      <!-- Skin — no None, always required -->
+      <div id="category-skin" class="category-panel hidden">
+        <div class="section-label-row">
+  <p class="section-label">Skin Tone</p>
+  <button class="section-dice-btn" onclick="randomizeSkin()" title="Random skin tone">
+    <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+  </button>
+</div>
+        <div id="skin-grid">
+          <div class="skin-card" style="background:#f9e6d4;" onclick="selectSkin('assets/skins/skin_01.PNG',this)" title="skin 1"></div>
+          <div class="skin-card" style="background:#fbd8b6;" onclick="selectSkin('assets/skins/skin_02.PNG',this)" title="skin 2"></div>
+          <div class="skin-card" style="background:#ffc794;" onclick="selectSkin('assets/skins/skin_03.PNG',this)" title="skin 3"></div>
+          <div class="skin-card" style="background:#e5ab76;" onclick="selectSkin('assets/skins/skin_04.PNG',this)" title="skin 4"></div>
+          <div class="skin-card" style="background:#d2965e;" onclick="selectSkin('assets/skins/skin_05.PNG',this)" title="skin 5"></div>
+          <div class="skin-card" style="background:#e69246;" onclick="selectSkin('assets/skins/skin_06.PNG',this)" title="skin 6"></div>
+          <div class="skin-card" style="background:#be783a;" onclick="selectSkin('assets/skins/skin_07.PNG',this)" title="skin 7"></div>
+          <div class="skin-card" style="background:#813f02;" onclick="selectSkin('assets/skins/skin_08.PNG',this)" title="skin 8"></div>
+          <div class="skin-card" style="background:#65350a;" onclick="selectSkin('assets/skins/skin_09.PNG',this)" title="skin 9"></div>
+          <div class="skin-card" style="background:#71451d;" onclick="selectSkin('assets/skins/skin_10.PNG',this)" title="skin 10"></div>
+          <div class="skin-card" style="background:#361e09;" onclick="selectSkin('assets/skins/skin_11.PNG',this)" title="skin 11"></div>
+          <div class="skin-card" style="background:#fca8f8;" onclick="selectSkin('assets/skins/skin_12.PNG',this)" title="skin 12"></div>
+          <div class="skin-card" style="background:#c2a8fc;" onclick="selectSkin('assets/skins/skin_13.PNG',this)" title="skin 13"></div>
+          <div class="skin-card" style="background:#fceca8;" onclick="selectSkin('assets/skins/skin_14.PNG',this)" title="skin 14"></div>
+          <div class="skin-card" style="background:#a8fcd8;" onclick="selectSkin('assets/skins/skin_15.PNG',this)" title="skin 15"></div>
+          <div class="skin-card" style="background:#fca8a8;" onclick="selectSkin('assets/skins/skin_16.PNG',this)" title="skin 16"></div>
+          <div class="skin-card" style="background:#a8d8fc;" onclick="selectSkin('assets/skins/skin_17.PNG',this)" title="skin 17"></div>
+          <div class="skin-card" style="background:#fca8d5;" onclick="selectSkin('assets/skins/skin_18.PNG',this)" title="skin 18"></div>
+          <div class="skin-card" style="background:#a9b7fd;" onclick="selectSkin('assets/skins/skin_19.PNG',this)" title="skin 19"></div>
+        </div>
+      </div>
+
+      <!-- Face: Eyes & Blush -->
+      <div id="category-face" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Eyes</p>
+          <button class="section-dice-btn" onclick="randomizeSection('eyes')" title="Random eyes">
+            <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+          </button>
+        </div>
+        <div class="item-grid-inner" id="eyes-grid">
+          <!-- Eyes always on — no None -->
+          <div class="item-card selected" id="eyes-default-card" onclick="selectEyes('assets/eyes_01.png', this)">
+            <img src="assets/thumbs/eyes_01_thumb.PNG" alt="Eyes 1" />
+          </div>
+          <div class="item-card" onclick="selectEyes('assets/eyes_02.png', this)">
+            <img src="assets/thumbs/eyes_02_thumb.PNG" alt="Eyes 2" />
+          </div>
+          <div class="item-card" onclick="selectEyes('assets/eyes_03.png', this)">
+            <img src="assets/thumbs/eyes_03_thumb.PNG" alt="Eyes 3" />
+          </div>
+          <div class="item-card" onclick="selectEyes('assets/eyes_04.png', this)">
+            <img src="assets/thumbs/eyes_04_thumb.PNG" alt="Eyes 4" />
+          </div>
+        </div>
+        <div class="section-label-row">
+          <p class="section-label">Blush</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('blush')" title="Random blush">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('blush')" title="No blush">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="blush-grid">
+          <div class="item-card" onclick="selectLayer('blush','assets/blush/blush_01.png', this)">
+            <img src="assets/thumbs/blush_01_thumb.PNG" alt="Blush 1" />
+          </div>
+          <div class="item-card" onclick="selectLayer('blush','assets/blush/blush_02.png', this)">
+            <img src="assets/thumbs/blush_02_thumb.PNG" alt="Blush 2" />
+          </div>
+          <div class="item-card" onclick="selectLayer('blush','assets/blush/blush_03.png', this)">
+            <img src="assets/thumbs/blush_03_thumb.PNG" alt="Blush 3" />
+          </div>
+          <div class="item-card" onclick="selectLayer('blush','assets/blush/blush_04.PNG', this)">
+            <img src="assets/thumbs/blush_04_thumb.PNG" alt="Blush 4" />
+          </div>
+          <div class="item-card" onclick="selectLayer('blush','assets/blush/blush_05.PNG', this)">
+            <img src="assets/thumbs/blush_05_thumb.PNG" alt="Blush 5" />
+          </div>
+             <div class="item-card" onclick="selectLayer('blush','assets/blush/blush_06.PNG', this)">
+            <img src="assets/thumbs/blush_06_thumb.PNG" alt="Blush 6" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Dresses -->
+      <div id="category-dresses" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Dresses</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('dress')" title="Random dress">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearDress()" title="No dress">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="dress-grid">
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_01.PNG',this)"><img src="assets/thumbs/dress_01_thumb.PNG" alt="Dress 1" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_02.PNG',this)"><img src="assets/thumbs/dress_02_thumb.PNG" alt="Dress 2" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_03.PNG',this)"><img src="assets/thumbs/dress_03_thumb.PNG" alt="Dress 3" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_04.PNG',this)"><img src="assets/thumbs/dress_04_thumb.PNG" alt="Dress 4" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_05.PNG',this)"><img src="assets/thumbs/dress_05_thumb.PNG" alt="Dress 5" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_06.PNG',this)"><img src="assets/thumbs/dress_06_thumb.PNG" alt="Dress 6" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_07.PNG',this)"><img src="assets/thumbs/dress_07_thumb.PNG" alt="Dress 7" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_08.PNG',this)"><img src="assets/thumbs/dress_08_thumb.PNG" alt="Dress 8" /></div>
+          <div class="item-card" onclick="selectDress('assets/fullbody_outfits/dress_09.PNG',this)"><img src="assets/thumbs/dress_09_thumb.PNG" alt="Dress 9" /></div>
+        </div>
+      </div>
+
+      <!-- Tops -->
+      <div id="category-tops" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Tops</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('top')" title="Random top">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearTop()" title="No top">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="top-grid">
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_01.PNG',this)"><img src="assets/thumbs/shirt_01_thumb.PNG" alt="Shirt 1" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_02.PNG',this)"><img src="assets/thumbs/shirt_02_thumb.PNG" alt="Shirt 2" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_03.PNG',this)"><img src="assets/thumbs/shirt_03_thumb.PNG" alt="Shirt 3" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_04.PNG',this)"><img src="assets/thumbs/shirt_04_thumb.PNG" alt="Shirt 4" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_05.PNG',this)"><img src="assets/thumbs/shirt_05_thumb.PNG" alt="Shirt 5" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_06.PNG',this)"><img src="assets/thumbs/shirt_06_thumb.PNG" alt="Shirt 6" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_07.PNG',this)"><img src="assets/thumbs/shirt_07_thumb.PNG" alt="Shirt 7" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_08.PNG',this)"><img src="assets/thumbs/shirt_08_thumb.PNG" alt="Shirt 8" /></div>
+          <div class="item-card" onclick="selectTop('assets/tops/shirt_09.PNG',this)"><img src="assets/thumbs/shirt_09_thumb.PNG" alt="Shirt 9" /></div>
+        </div>
+      </div>
+
+      <!-- Bottoms -->
+      <div id="category-bottoms" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Pants</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('pants')" title="Random pants">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearBottoms()" title="No bottom">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="pants-grid">
+          <div class="item-card" onclick="selectPants('assets/bottoms/pants_01.PNG',this)"><img src="assets/thumbs/pants_01_thumb.PNG" alt="Pants 1" /></div>
+          <div class="item-card" onclick="selectPants('assets/bottoms/pants_02.PNG',this)"><img src="assets/thumbs/pants_02_thumb.PNG" alt="Pants 2" /></div>
+          <div class="item-card" onclick="selectPants('assets/bottoms/pants_03.PNG',this)"><img src="assets/thumbs/pants_03_thumb.PNG" alt="Pants 3" /></div>
+          <div class="item-card" onclick="selectPants('assets/bottoms/pants_04.PNG',this)"><img src="assets/thumbs/pants_04_thumb.PNG" alt="Pants 4" /></div>
+          <div class="item-card" onclick="selectPants('assets/bottoms/pants_05.PNG',this)"><img src="assets/thumbs/pants_05_thumb.PNG" alt="Pants 5" /></div>
+        </div>
+        <div class="section-label-row">
+          <p class="section-label">Shorts</p>
+          <button class="section-dice-btn" onclick="randomizeSection('shorts')" title="Random shorts">
+            <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+          </button>
+        </div>
+        <div class="item-grid-inner" id="shorts-grid">
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/shorts_01.PNG',this)"><img src="assets/thumbs/shorts_01_thumb.PNG" alt="Shorts 1" /></div>
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/shorts_02.PNG',this)"><img src="assets/thumbs/shorts_02_thumb.PNG" alt="Shorts 2" /></div>
+        </div>
+        <div class="section-label-row">
+          <p class="section-label">Skirts</p>
+          <button class="section-dice-btn" onclick="randomizeSection('skirts')" title="Random skirt">
+            <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+          </button>
+        </div>
+        <div class="item-grid-inner" id="skirts-grid">
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/skirt_01.PNG',this)"><img src="assets/thumbs/skirt_01_thumb.PNG" alt="Skirt 1" /></div>
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/skirt_02.PNG',this)"><img src="assets/thumbs/skirt_02_thumb.PNG" alt="Skirt 2" /></div>
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/skirt_03.PNG',this)"><img src="assets/thumbs/skirt_03_thumb.PNG" alt="Skirt 3" /></div>
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/skirt_04.PNG',this)"><img src="assets/thumbs/skirt_04_thumb.PNG" alt="Skirt 4" /></div>
+          <div class="item-card" onclick="selectSkirt('assets/bottoms/skirt_05.PNG',this)"><img src="assets/thumbs/skirt_05_thumb.PNG" alt="Skirt 5" /></div>
+        </div>
+      </div>
+
+      <!-- Shoes -->
+      <div id="category-shoes" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Shoes</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('shoes')" title="Random shoes">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('shoes')" title="No shoes">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="shoes-grid">
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_01.PNG',this)"><img src="assets/thumbs/shoes_01_thumb.PNG" alt="Shoes 1" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_02.PNG',this)"><img src="assets/thumbs/shoes_02_thumb.PNG" alt="Shoes 2" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_03.PNG',this)"><img src="assets/thumbs/shoes_03_thumb.PNG" alt="Shoes 3" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_04.PNG',this)"><img src="assets/thumbs/shoes_04_thumb.PNG" alt="Shoes 4" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_05.PNG',this)"><img src="assets/thumbs/shoes_05_thumb.PNG" alt="Shoes 5" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_06.PNG',this)"><img src="assets/thumbs/shoes_06_thumb.PNG" alt="Shoes 6" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_07.PNG',this)"><img src="assets/thumbs/shoes_07_thumb.PNG" alt="Shoes 7" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_08.PNG',this)"><img src="assets/thumbs/shoes_08_thumb.PNG" alt="Shoes 8" /></div>
+          <div class="item-card" onclick="selectLayer('shoes','assets/shoes/shoes_09.PNG',this)"><img src="assets/thumbs/shoes_09_thumb.PNG" alt="Shoes 9" /></div>
+        </div>
+      </div>
+
+      <!-- Hair Color & Streaks (combined) -->
+      <div id="category-streaks" class="category-panel hidden">
+        
+      <div class="section-label-row">
+          <p class="section-label">Hair Style</p>
+        </div>
+        <div id="hairstyle-grid">
+          <div class="hairstyle-card active" id="hairstyle-1" onclick="setHairStyle(1)" title="Hair style 1">
+            <img src="assets/thumbs/hairstyle_01_thumb.PNG" alt="Hair style 1" />
+          </div>
+          <div class="hairstyle-card" id="hairstyle-2" onclick="setHairStyle(2)" title="Hair style 2">
+            <img src="assets/thumbs/hairstyle_02_thumb.PNG" alt="Hair style 2" />
+          </div>
+        </div>
+        <!-- Hair Color — no None, always required -->
+      <div class="section-label-row">
+  <p class="section-label">Hair Color</p>
+  <button class="section-dice-btn" onclick="randomizeHairColor()" title="Random hair color">
+    <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+  </button>
+</div>
+        <div id="hair-grid">
+          <div class="hair-card" style="background:#29151f;" onclick="selectHair('assets/hair_colors/hair_01.PNG',this)" title="hair 1"></div>
+          <div class="hair-card" style="background:#f884bf;" onclick="selectHair('assets/hair_colors/hair_02.PNG',this)" title="hair 2"></div>
+          <div class="hair-card" style="background:#da5397;" onclick="selectHair('assets/hair_colors/hair_03.PNG',this)" title="hair 3"></div>
+          <div class="hair-card" style="background:#b3025b;" onclick="selectHair('assets/hair_colors/hair_04.PNG',this)" title="hair 4"></div>
+          <div class="hair-card" style="background:#f4f1db;" onclick="selectHair('assets/hair_colors/hair_05.PNG',this)" title="hair 5"></div>
+        </div>
+         <div class="section-label-row" id="streak-label-row" style="margin-top:14px;">
+      
+          <p class="section-label">Hair Streaks</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('streak')" title="Random streak">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('streak')" title="No streak">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="streak-grid">
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_01.PNG',this)"><img src="assets/thumbs/hairstreak_01_thumb.PNG" alt="Streak 1" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_02.PNG',this)"><img src="assets/thumbs/hairstreak_02_thumb.PNG" alt="Streak 2" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_03.PNG',this)"><img src="assets/thumbs/hairstreak_03_thumb.PNG" alt="Streak 3" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_04.PNG',this)"><img src="assets/thumbs/hairstreak_04_thumb.PNG" alt="Streak 4" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_05.PNG',this)"><img src="assets/thumbs/hairstreak_05_thumb.PNG" alt="Streak 5" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_06.PNG',this)"><img src="assets/thumbs/hairstreak_06_thumb.PNG" alt="Streak 6" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_07.PNG',this)"><img src="assets/thumbs/hairstreak_07_thumb.PNG" alt="Streak 7" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_08.PNG',this)"><img src="assets/thumbs/hairstreak_08_thumb.PNG" alt="Streak 8" /></div>
+          <div class="item-card" onclick="selectLayer('streak','assets/hair_streaks/hairstreak_09.PNG',this)"><img src="assets/thumbs/hairstreak_09_thumb.PNG" alt="Streak 9" /></div>
+        </div>
+      </div>
+
+      <!-- Hair Accessories -->
+      <div id="category-hair" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Hair Accessories</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeHairAccessory()" title="Random hair accessory">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('hairaccessory')" title="No hair accessory">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="hairaccessory-grid">
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_01.PNG',this)"><img src="assets/thumbs/hair_accessory_01_thumb.PNG" alt="Hair Acc 1" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_02.PNG',this)"><img src="assets/thumbs/hair_accessory_02_thumb.PNG" alt="Hair Acc 2" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_03.PNG',this)"><img src="assets/thumbs/hair_accessory_03_thumb.PNG" alt="Hair Acc 3" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_04.PNG',this)"><img src="assets/thumbs/hair_accessory_04_thumb.PNG" alt="Hair Acc 4" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_05.PNG',this)"><img src="assets/thumbs/hair_accessory_05_thumb.PNG" alt="Hair Acc 5" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_06.PNG',this)"><img src="assets/thumbs/hair_accessory_06_thumb.PNG" alt="Hair Acc 6" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_07.PNG',this)"><img src="assets/thumbs/hair_accessory_07_thumb.PNG" alt="Hair Acc 7" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_08.PNG',this)"><img src="assets/thumbs/hair_accessory_08_thumb.PNG" alt="Hair Acc 8" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_09.PNG',this)"><img src="assets/thumbs/hair_accessory_09_thumb.PNG" alt="Hair Acc 9" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_10.PNG',this)"><img src="assets/thumbs/hair_accessory_10_thumb.PNG" alt="Hair Acc 10" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_11.PNG',this)"><img src="assets/thumbs/hair_accessory_11_thumb.PNG" alt="Hair Acc 11" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_12.PNG',this)"><img src="assets/thumbs/hair_accessory_12_thumb.PNG" alt="Hair Acc 12" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_13.PNG',this)"><img src="assets/thumbs/hair_accessory_13_thumb.PNG" alt="Hair Acc 13" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_14.PNG',this)"><img src="assets/thumbs/hair_accessory_14_thumb.PNG" alt="Hair Acc 14" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_15.PNG',this)"><img src="assets/thumbs/hair_accessory_15_thumb.PNG" alt="Hair Acc 15" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_16.PNG',this)"><img src="assets/thumbs/hair_accessory_16_thumb.PNG" alt="Hair Acc 16" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_17.PNG',this)"><img src="assets/thumbs/hair_accessory_17_thumb.PNG" alt="Hair Acc 17" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_18.PNG',this)"><img src="assets/thumbs/hair_accessory_18_thumb.PNG" alt="Hair Acc 18" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_19.PNG',this)"><img src="assets/thumbs/hair_accessory_19_thumb.PNG" alt="Hair Acc 19" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_20.PNG',this)"><img src="assets/thumbs/hair_accessory_20_thumb.PNG" alt="Hair Acc 20" /></div>
+          <div class="item-card" onclick="selectLayer('hairaccessory','assets/hair_accessories/hair_accessory_21.PNG',this)"><img src="assets/thumbs/hair_accessory_21_thumb.PNG" alt="Hair Acc 21" /></div>
+        </div>
+         <div class="item-grid-inner hidden" id="hair2accessory-grid"></div>
+      </div>
+
+      <!-- Earrings -->
+      <div id="category-earrings" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Earrings</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('earrings')" title="Random earrings">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('earrings')" title="No earrings">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="earrings-grid">
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_01.PNG',this)"><img src="assets/thumbs/earrings_01_thumb.PNG" alt="Earrings 1" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_02.PNG',this)"><img src="assets/thumbs/earrings_02_thumb.PNG" alt="Earrings 2" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_03.PNG',this)"><img src="assets/thumbs/earrings_03_thumb.PNG" alt="Earrings 3" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_04.PNG',this)"><img src="assets/thumbs/earrings_04_thumb.PNG" alt="Earrings 4" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_05.PNG',this)"><img src="assets/thumbs/earrings_05_thumb.PNG" alt="Earrings 5" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_06.PNG',this)"><img src="assets/thumbs/earrings_06_thumb.PNG" alt="Earrings 6" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_07.PNG',this)"><img src="assets/thumbs/earrings_07_thumb.PNG" alt="Earrings 7" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_08.PNG',this)"><img src="assets/thumbs/earrings_08_thumb.PNG" alt="Earrings 8" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_09.PNG',this)"><img src="assets/thumbs/earrings_09_thumb.PNG" alt="Earrings 9" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_10.PNG',this)"><img src="assets/thumbs/earrings_10_thumb.PNG" alt="Earrings 10" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_11.PNG',this)"><img src="assets/thumbs/earrings_11_thumb.PNG" alt="Earrings 11" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_12.PNG',this)"><img src="assets/thumbs/earrings_12_thumb.PNG" alt="Earrings 12" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_13.PNG',this)"><img src="assets/thumbs/earrings_13_thumb.PNG" alt="Earrings 13" /></div>
+          <div class="item-card" onclick="selectLayer('earrings','assets/earrings/earrings_14.PNG',this)"><img src="assets/thumbs/earrings_14_thumb.PNG" alt="Earrings 14" /></div>
+        </div>
+      </div>
+
+      <!-- Wings -->
+      <div id="category-wings" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Wings</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('wings')" title="Random wings">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('wings')" title="No wings">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+       <div class="item-grid-inner" id="wings-grid">
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_01.PNG',this)"><img src="assets/thumbs/wings_01_thumb.PNG" alt="Wings 1" /></div>
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_02.PNG',this)"><img src="assets/thumbs/wings_02_thumb.PNG" alt="Wings 2" /></div>
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_03.PNG',this)"><img src="assets/thumbs/wings_03_thumb.PNG" alt="Wings 3" /></div>
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_04.PNG',this)"><img src="assets/thumbs/wings_04_thumb.PNG" alt="Wings 4" /></div>
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_05.PNG',this)"><img src="assets/thumbs/wings_05_thumb.PNG" alt="Wings 5" /></div>
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_06.PNG',this)"><img src="assets/thumbs/wings_06_thumb.PNG" alt="Wings 6" /></div>
+          <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_07.PNG',this)"><img src="assets/thumbs/wings_07_thumb.PNG" alt="Wings 7" /></div>
+         <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_08.PNG',this)"><img src="assets/thumbs/wings_08_thumb.PNG" alt="Wings 8" /></div>
+         <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_09.PNG',this)"><img src="assets/thumbs/wings_09_thumb.PNG" alt="Wings 9" /></div>
+         <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_10.PNG',this)"><img src="assets/thumbs/wings_10_thumb.PNG" alt="Wings 10" /></div>
+         <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_11.PNG',this)"><img src="assets/thumbs/wings_11_thumb.PNG" alt="Wings 11" /></div>
+           <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_12.PNG',this)"><img src="assets/thumbs/wings_12_thumb.PNG" alt="Wings 12" /></div>
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_13.PNG',this)"><img src="assets/thumbs/wings_13_thumb.PNG" alt="Wings 13" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_14.PNG',this)"><img src="assets/thumbs/wings_14_thumb.PNG" alt="Wings 14" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_15.PNG',this)"><img src="assets/thumbs/wings_15_thumb.PNG" alt="Wings 15" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_16.PNG',this)"><img src="assets/thumbs/wings_16_thumb.PNG" alt="Wings 16" /></div>    
+      <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_17.PNG',this)"><img src="assets/thumbs/wings_17_thumb.PNG" alt="Wings 17" /></div>     
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_18.PNG',this)"><img src="assets/thumbs/wings_18_thumb.PNG" alt="Wings 18" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_19.PNG',this)"><img src="assets/thumbs/wings_19_thumb.PNG" alt="Wings 19" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_20.PNG',this)"><img src="assets/thumbs/wings_20_thumb.PNG" alt="Wings 20" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_21.PNG',this)"><img src="assets/thumbs/wings_21_thumb.PNG" alt="Wings 21" /></div>    
+       <div class="item-card" onclick="selectLayer('wings','assets/wings/wings_22.PNG',this)"><img src="assets/thumbs/wings_22_thumb.PNG" alt="Wings 22" /></div>    
+
+        </div>
+      </div>
+      <!-- Held Items (Boba) -->
+      <div id="category-helditem" class="category-panel hidden">
+        <div class="section-label-row">
+          <p class="section-label">Boba</p>
+          <div class="section-btn-group">
+            <button class="section-dice-btn" onclick="randomizeSection('helditem')" title="Random boba">
+              <img src="assets/ui/actions/randomize.png" alt="Randomize" />
+            </button>
+            <button class="section-none-btn" onclick="clearLayer('helditem')" title="No boba">
+              <img src="assets/ui/actions/reset.png" alt="None" />
+            </button>
+          </div>
+        </div>
+        <div class="item-grid-inner" id="helditem-grid">
+          <div class="item-card" onclick="selectLayer('helditem','assets/held_items/boba_01.PNG',this)"><img src="assets/thumbs/boba_01_thumb.PNG" alt="Boba 1" /></div>
+          <div class="item-card" onclick="selectLayer('helditem','assets/held_items/boba_02.PNG',this)"><img src="assets/thumbs/boba_02_thumb.PNG" alt="Boba 2" /></div>
+          <div class="item-card" onclick="selectLayer('helditem','assets/held_items/boba_03.PNG',this)"><img src="assets/thumbs/boba_03_thumb.PNG" alt="Boba 3" /></div>
+          <div class="item-card" onclick="selectLayer('helditem','assets/held_items/boba_04.PNG',this)"><img src="assets/thumbs/boba_04_thumb.PNG" alt="Boba 4" /></div>
+        </div>
+      </div>
+    </div><!-- end #panel -->
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="game.js"></script>
+
+<!-- Replace your existing #share-modal with this updated version -->
+<div id="share-modal" class="share-modal-overlay hidden">
+  <div class="share-modal-content">
+    <button class="modal-close-btn" onclick="closeShareModal()">×</button>
+    <h2> Export Polaroid Frame </h2>
+    
+    <!-- Frame Customization Options -->
+   <div class="frame-options-group">
+  <label for="polaroid-style-select"><strong>Frame Style:</strong></label>
+  <select id="polaroid-style-select" onchange="generateFramedImage()">
+    <option value="assets/ui/frames/frame_04.PNG">Classic Polaroid</option>
+    <option value="assets/ui/frames/frame_02.PNG">Pink </option>
+    <option value="assets/ui/frames/frame_03.PNG">Baby Yellow</option>
+  </select>
+</div>
+
+    <div class="share-preview-container">
+      <canvas id="export-canvas"></canvas>
+    </div>
+    
+    <p class="share-instructions">Right-click or hold down on the image to save!</p>
+    
+    <div class="share-actions">
+      <button class="primary-share-btn" id="native-share-btn" onclick="shareToSocial()" style="display:none;">Share</button>
+      <button class="primary-share-btn" onclick="downloadFinalImage()">Download Polaroid</button>
+    </div>
+  </div>
+</div>
+  
+  
+</body>
+</html>

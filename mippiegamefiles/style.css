@@ -1,0 +1,1166 @@
+@font-face {
+  font-family: 'Darumadrop One';
+  src: url('assets/fonts/darumadrop-one-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, strong, b { font-weight: 400; }
+
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:     #0a0a0a;
+  --white:     #ffffff;
+  --pink:      #f472b6;
+  --pink-dark: #be185d;
+  --pink-pale: #fce7f3;
+  --pink-mid:  #fbcfe8;
+  --pink-deep: #831843;
+  --radius:    18px;
+  --shadow:    0 6px 32px rgba(190, 24, 93, 0.13);
+  --tab-w:     88px;
+  --panel-w:   340px;
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+background-image: url('assets/ui/body_pattern.JPG');
+  background-size: 400px 400px;
+  background-repeat: repeat;
+  font-family: 'Darumadrop One', serif;
+  color: var(--black);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  background-image: url('assets/ui/panel_pattern.JPG');
+  background-size: 250px 250px;
+  background-repeat: repeat;
+  background-color: #29151f;
+  flex-shrink: 0;
+    border-bottom: 4px solid var(--pink-mid);
+}
+header h1 {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--pink-dark);
+  letter-spacing: 0.1em;
+
+}
+
+/* ── Main layout ── */
+main {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── LEFT: Character ── */
+#character-area {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px;
+  gap: 0;
+  overflow: hidden;
+  padding-bottom: 4px;
+  
+}
+
+#character-stage {
+  position: relative;
+    height: min(calc(100vh - 200px), calc(88vw / (966 / 776)));
+  width: calc(min(calc(100vh - 200px), calc(88vw / (966 / 776))) * (966 / 776));
+  max-height: 760px;
+  max-width: 946px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background: var(--pink-pale);
+  flex-shrink: 0;
+}
+
+#character-stage img.layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Layer stacking order — earrings is topmost, wings sit just above the background */
+#layer-bg            { z-index: 0;  object-fit: cover !important; }
+#layer-hairback      { z-index: 1; }
+#layer-wings         { z-index: 1;  }
+#layer-skin          { z-index: 2;  }
+#layer-base          { z-index: 3;  }
+#layer-blush         { z-index: 4;  }
+#layer-eyes          { z-index: 5;  }
+#layer-underwear-bot { z-index: 6;  }
+#layer-underwear-top { z-index: 7;  }
+#layer-pants         { z-index: 8;  }
+#layer-shoes         { z-index: 9;  }
+#layer-skirt         { z-index: 10; }
+#layer-dress         { z-index: 11; }
+#layer-top           { z-index: 12; }
+#layer-hair          { z-index: 13; }
+#layer-streak        { z-index: 14; }
+#layer-hairaccessory { z-index: 15; }
+#layer-earrings      { z-index: 16; }
+#layer-helditem      { z-index: 17; }
+
+.hidden { display: none !important; }
+
+/* ── Action Buttons ──
+   Borderless now — just the illustrated icon, no circle behind it. */
+#action-buttons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+    margin-top: 10px;
+}
+
+.action-btn {
+  width: 90px;
+  height: 90px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+    z-index: 50;
+}
+.action-btn svg {
+  width: 75%; height: 75%;
+  color: var(--pink-dark);
+  opacity: 0.75;
+  display: block;
+}
+.action-btn img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  display: block;
+  opacity: 0.9;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.action-btn:hover svg { opacity: 1; }
+.action-btn:hover img { opacity: 1; }
+.action-btn:hover  { transform: scale(1.1); }
+.action-btn:active { transform: scale(0.92); }
+.action-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pink-dark);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-family: 'Darumadrop One', serif;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.action-btn[data-tip]:hover::after { opacity: 1; }
+
+/* ── MIDDLE: Tab Strip ──
+   Borderless now too. All tabs sit at full opacity; the active tab
+   is marked with a soft pink glow (drop-shadow), matching the glow
+   used on selected skin/hair swatches. */
+#tabs { 
+ width: var(--tab-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  /* Background tile pattern applied here, overriding the solid white */
+  background-image: url('assets/ui/tabs_pattern.JPG');
+  background-size: 150px 150px;
+  background-repeat: repeat;
+  border-left: 4px solid var(--pink-mid);
+  border-right: 2px solid var(--pink-mid);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#tabs::-webkit-scrollbar { width: 3px; }
+#tabs::-webkit-scrollbar-thumb { background: var(--pink-mid); border-radius: 99px; }
+
+.tab {
+  width: 64px; height: 64px;
+  border: none;
+  background: none;
+  color: var(--pink-dark);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+  position: relative;
+}
+.tab:hover  { transform: scale(1.08); }
+.tab:active { transform: scale(0.94); }
+.tab img {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.1s;
+}
+.tab.active {
+ filter: drop-shadow(0 0 8px rgba(244,114,182,0.45));
+  transform: scale(1.12);
+}
+.tab.active:hover { transform: scale(1.12); }
+.tab[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--pink-dark);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-family: 'Darumadrop One', serif;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.tab[data-label]:hover::after { opacity: 1; }
+
+/* ── RIGHT: Panel ── */
+#panel {background-image: url('assets/ui/panel_pattern.JPG');
+  background-size: 250px 250px;
+  background-repeat: repeat;
+  width: var(--panel-w);
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 12px;
+  border-left: 2px solid var(--pink-mid);
+}
+#panel::-webkit-scrollbar { width: 5px; }
+#panel::-webkit-scrollbar-track { background: var(--pink-pale); }
+#panel::-webkit-scrollbar-thumb { background: var(--pink-mid); border-radius: 99px; }
+
+.category-panel { animation: fadeIn 0.18s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.section-label {
+  font-size: 0.85rem;
+  color: var(--pink-dark);
+  margin: 14px 0 8px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.section-label:first-child { margin-top: 0; }
+
+/* Section label with inline dice/none buttons */
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 8px;
+}
+.section-label-row .section-label { margin: 0; }
+
+/* Groups the dice + none buttons together next to a section label */
+.section-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Small icon buttons next to section labels — same borderless
+   treatment as the action buttons under the character, just
+   smaller. Randomize uses the same artwork as the main Randomize
+   button; None reuses the Reset artwork. */
+.section-dice-btn,
+.section-none-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+  transition: opacity 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.section-dice-btn img,
+.section-none-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.section-dice-btn:hover,
+.section-none-btn:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+.section-dice-btn:active,
+.section-none-btn:active { transform: scale(0.92); }
+
+/* Item grid */
+.item-grid-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.item-card {
+  aspect-ratio: 1 / 1.2;
+  border-radius: 14px;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.item-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.item-card:not(.placeholder):hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.7)); /* Pink glow to match swatches */
+}
+
+/*hover glow on assets */ 
+.item-card:hover{transform: scale(1.12);
+filter: drop-shadow(0 0 8px rgba(244,114,182,0.7));}
+.item-card:active{
+  transform: scale(0.95);
+}
+
+.item-card.selected {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(190, 24,93,0.85));
+}
+.item-card.selected:hover {
+  opacity: 1;
+transform: scale(1.12);
+filter:drop-shadow(0 0 12px rgba(190,24,93, 0.95));
+}
+
+
+
+
+/* Background scene cards show image cover not contain */
+/* ── Background Scenes Base Shape (Hearts) ── */
+#bg-scenes .item-card {
+  aspect-ratio: 1; /* Change to a perfect square so the heart isn't stretched */
+  border-radius: 0; /* Remove default card rounding */
+}
+
+#bg-scenes .item-card img {
+  object-fit: cover;
+  border-radius: 0;
+  
+  /* SVG Heart Mask */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ── Background Scenes Hover Glow ── */
+#bg-scenes .item-card:not(.placeholder):hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.7)); /* Pink glow to match swatches */
+}
+
+
+
+/* Background color grid */
+#bg-grid {
+display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Changed from 3 to 4 */
+  gap: 8px;
+  margin-top: 4px;
+}
+.bg-card {
+aspect-ratio: 1;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  /* Hide the square base so it doesn't cast a square shadow */
+  visibility: hidden; 
+  transition: transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.bg-card::before {
+  content: "";
+  /* Make the heart visible and able to be clicked */
+  visibility: visible; 
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  /* Grabs the background color from the hidden parent */
+  background: inherit; 
+  
+  /* SVG Heart Mask */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.bg-card:hover  { transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.7)); /* Pink glow */ }
+.bg-card:active {transform: scale(0.95);}
+
+
+.bg-card.selected {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(190, 24,93,0.85));
+}
+.bg-card.selected:hover  {
+  opacity: 1;
+transform: scale(1.12);
+filter:drop-shadow(0 0 12px rgba(190,24,93, 0.95));
+}
+
+
+.bg-card.swatch { border-width: 3px; }
+
+/* Skin grid — heart-shaped swatches */
+#skin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+.skin-card {
+aspect-ratio: 1;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  /* Hide the square base so it doesn't cast a square shadow */
+  visibility: hidden; 
+  transition: transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skin-card::before {
+  content: "";
+  /* Make the heart visible and able to be clicked */
+  visibility: visible; 
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  /* Grabs the background color from the hidden parent */
+  background: inherit; 
+  
+  /* SVG Heart Mask */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.skin-card:hover  {transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.7)); /* Pink glow */ }
+.skin-card:active { transform: scale(0.95); }
+.skin-card.selected{
+  opacity: 1;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(190, 24,93,0.85));
+}
+.skin-card.selected:hover
+ {
+  opacity: 1;
+transform: scale(1.12);
+filter:drop-shadow(0 0 12px rgba(190,24,93, 0.95));
+}
+
+/* Hair color grid — heart-shaped swatches, matches skin grid */
+#hair-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+.hair-card {
+aspect-ratio: 1;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  /* Hide the square base so it doesn't cast a square shadow */
+  visibility: hidden; 
+  transition: transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.hair-card::before {
+  content: "";
+  /* Make the heart visible and able to be clicked */
+  visibility: visible; 
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  /* Grabs the background color from the hidden parent */
+  background: inherit; 
+  
+  /* SVG Heart Mask */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88 C 20 65, 2 42, 2 24 C 2 8, 15 -2, 30 2 C 40 5, 47 13, 50 20 C 53 13, 60 5, 70 2 C 85 -2, 98 8, 98 24 C 98 42, 80 65, 50 88 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hair-card:hover  { transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.7)); /* Pink glow */ }
+.hair-card:active { transform: scale(0.95); }
+.hair-card.selected {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(190, 24,93,0.85));
+}
+.hair-card.selected:hover  {
+  opacity: 1;
+transform: scale(1.12);
+filter:drop-shadow(0 0 12px rgba(190,24,93, 0.95));
+}
+
+/* ── Visible Scrollbars for Laptops ── */
+#tabs::-webkit-scrollbar,
+#panel::-webkit-scrollbar {
+  width: 8px; /* Widened for easier visibility */
+}
+#tabs::-webkit-scrollbar-thumb,
+#panel::-webkit-scrollbar-thumb {
+  background: var(--pink-dark); /* Made much darker and more prominent */
+  border-radius: 99px;
+}
+#tabs::-webkit-scrollbar-track,
+#panel::-webkit-scrollbar-track {
+  background: var(--pink-pale);
+}
+
+/* ── Collapsible Panel Layout ── */
+#app.collapsed-panel #panel,
+#app.collapsed-panel #tabs {
+  transform: translateX(100%);
+  width: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+#tabs, #panel {
+  transition: all 0.3s ease;
+}
+
+/* Note: the old generic .collapse-btn rule was dead code — the button
+   only ever used its #collapse-toggle-btn ID selector below — so it's
+   been removed rather than left to conflict with the real styling. */
+
+/* ── Share Modal Styles ── */
+.share-modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(10, 10, 10, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.share-modal-content {
+  background: var(--white);
+  padding: 24px;
+  border-radius: var(--radius);
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(190, 24, 93, 0.3);
+  position: relative;
+}
+.share-modal-content h2 {
+  color: var(--pink-dark);
+
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+.share-preview-container {
+  overflow: visible;
+  margin-bottom: 16px;
+  border: 2px dashed var(--pink-mid);
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--pink-pale);
+}
+#export-canvas {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 340px);
+  max-height: max(200px, calc(100dvh - 340px));
+  border-radius: 8px;
+}
+.share-instructions {
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 16px;
+}
+.primary-share-btn {
+  background: var(--pink-dark);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: 'Darumadrop One', serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.primary-share-btn:hover {
+  background: #831843;
+  transform: scale(1.05);
+}
+.modal-close-btn {
+  position: absolute;
+  top: 12px; right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--pink-dark);
+}
+
+/* ── Integrated Panel Toggle Button (drawer handle) ──
+   Positioned with `right`, not `left`, because #tabs and #panel are
+   both fixed-width (--tab-w / --panel-w) while #character-area is
+   flexible — so measuring in from main's right edge is the only way
+   to land exactly on the tabs/panel boundary regardless of window size.
+   Vertically centered on the tabs strip via top:50% + translateY. */
+#collapse-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--tab-w) + var(--panel-w) - 0px);
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 28px;
+  height: 64px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: right 0.3s ease, transform 0.15s;
+}
+#collapse-toggle-btn:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+#collapse-toggle-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* Placeholder arrow — swap this span for an <img> once you have the
+   illustrated handle PNG; see .toggle-icon img rule just below. */
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--pink-dark);
+  color: var(--white);
+  border-radius: 10px 0 0 10px;
+  font-size: 0.9rem;
+  box-shadow: -2px 2px 8px rgba(0,0,0,0.12);
+}
+/* Once you have art: <img src="assets/ui/handle.png" alt="Toggle Closet" />
+   inside #collapse-toggle-btn instead of the span, and this rule will
+   size it the same way the tab/action icons are sized. */
+.toggle-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hover tooltip — same visual language as the action buttons' data-tip */
+#collapse-toggle-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--pink-dark);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-family: 'Darumadrop One', serif;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+#collapse-toggle-btn[data-tip]:hover::after { opacity: 1; }
+
+/* When collapsed, the tabs+panel boundary sits flush with main's right
+   edge, so the handle tucks in near that edge instead. */
+#app.collapsed-panel #collapse-toggle-btn {
+  right: 4px;
+}
+#app.collapsed-panel .toggle-icon {
+  border-radius: 10px;
+}
+
+/* ── Frame Options Selection UI ── */
+.frame-options-group {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--pink-dark);
+}
+
+.frame-options-group select {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--pink-mid);
+  background: var(--pink-pale);
+  font-family: inherit;
+  color: #333;
+  cursor: pointer;
+}
+
+/* ── Boba Support Button ──
+   Sits quietly in the corner of the character stage like a small
+   prop in the scene, not a UI control. Faded until hovered, same
+   opacity/scale language as the rest of the icon buttons. */
+.boba-btn {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 46px;
+  height: 46px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.15s;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.boba-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.boba-btn:hover { opacity: 1; transform: scale(1.1); }
+.boba-btn:active { transform: scale(0.95); }
+
+/* ── Idle animation ──
+   Bob applies to every character layer together so clothes/hair/body
+   all move as one unit and stay visually attached — nothing drifts
+   apart from anything else. The background scene is excluded below
+   so scenery stays put while the character floats.
+   Eyes get a second, independent animation for blinking, using the
+   `scale` property instead of `transform` so it doesn't fight with
+   the bob's `translate`. */
+@keyframes character-bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+@keyframes eye-blink {
+  0%, 92%, 100% { scale: 1 1; }
+  95%           { scale: 1 0.08; }
+}
+
+#character-stage img.layer {
+  animation: character-bob 3.2s ease-in-out infinite;
+}
+#character-stage #layer-bg {
+  animation: none;
+}
+#character-stage #layer-eyes {
+  transform-origin: 50% 55%;
+  animation: character-bob 3.2s ease-in-out infinite, eye-blink 4.5s ease-in-out infinite;
+}
+
+/* Hair style picker tiles */
+#hairstyle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.hairstyle-card {
+  aspect-ratio: 1 / 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.hairstyle-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hairstyle-card:hover { transform: scale(1.12); }
+.hairstyle-card.active {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(190, 24, 93, 0.85));
+}
+.hairstyle-card.active:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(190, 24, 93, 0.95));
+}
+
+/* ── MOBILE ≤ 700px ── */
+@media (max-width: 700px) {
+  #app { height: 100dvh; }
+  main { flex-direction: column; }
+
+  #character-area {
+    flex: 1 1 0;
+    gap: 4px;
+    padding: 4px 4px 32px;
+    justify-content: center;
+  }
+  #character-stage {
+    height: auto;
+  width: min(94vw, 460px, calc((100dvh - 390px) * 966 / 776));
+    aspect-ratio: 966 / 776;
+    max-height: none;
+    max-width: none;
+  }
+  .action-btn { width: 56px; height: 56px; }
+
+  #tabs {
+    width: 100%;
+    height: 54px;
+    flex-direction: row;
+    justify-content: center;
+    padding: 4px 8px;
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid var(--pink-mid);
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 6px;
+  }
+  .tab { width: 40px; height: 40px; font-size: 1.1rem; flex-shrink: 0; }
+  .tab[data-label]::after {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(100% + 6px);
+    top: auto;
+  }
+
+  #panel {
+    width: 100%;
+    height: 170px;
+    border-left: none;
+    border-top: 2px solid var(--pink-mid);
+    flex-shrink: 0;
+  }
+  .item-grid-inner { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  #bg-grid { grid-template-columns: repeat(5, 1fr); }
+  #skin-grid { grid-template-columns: repeat(6, 1fr); }
+  #hair-grid { grid-template-columns: repeat(5, 1fr); }
+
+  /* On mobile the layout stacks vertically (tabs strip becomes a
+     horizontal bar above the panel), so the handle rotates to match:
+     a horizontal bar centered above the tabs bar instead of a
+     vertical one beside it. Same `bottom`-from-edge logic as the
+     desktop `right` rule — tabs height + panel height are both
+     fixed, character-area is the flexible one. */
+  #collapse-toggle-btn {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: calc(170px + 54px - 0px);
+    transform: translateX(-50%);
+    width: 64px;
+    height: 28px;
+  }
+  #collapse-toggle-btn:hover {
+    transform: translateX(-50%) scale(1.08);
+  }
+  #collapse-toggle-btn:active {
+    transform: translateX(-50%) scale(0.94);
+  }
+  .toggle-icon {
+    border-radius: 10px 10px 0 0;
+  }
+
+  /* Mobile collapse behavior is different on purpose: the desktop
+     rule above (near the top of this file) slides #tabs AND #panel
+     away sideways, which only makes sense in the side-by-side
+     desktop layout. On mobile, sliding everything away would leave
+     no way back in except the tiny handle. Instead, keep #tabs
+     fully visible and only collapse #panel — by height, since width
+     doesn't do anything to a block's size in a stacked column
+     layout. Equal specificity to the desktop rule (two IDs + one
+     class each), so source order decides — this being physically
+     later in the file is what makes it win inside this media query. */
+  #app.collapsed-panel #tabs {
+    transform: none;
+    width: 100%;
+    height: 54px;
+    padding: 4px 8px;
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid var(--pink-mid);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #app.collapsed-panel #panel {
+    transform: none;
+    width: 100%;
+    height: 0;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+  }
+
+  /* Handle tracks the new boundary: tabs stays a fixed 54px, panel
+     collapses to 0, so the tabs/panel edge sits 54px from the
+     bottom — same "-14px" overlap offset used everywhere else. */
+  #app.collapsed-panel #collapse-toggle-btn {
+    right: auto;
+    bottom: calc(54px - 0px);
+  }
+  #app.collapsed-panel .toggle-icon {
+    border-radius: 10px;
+  }
+  #collapse-toggle-btn[data-tip]::after {
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+  }
+  #collapse-toggle-btn[data-tip]:hover::after {
+    transform: translateX(-50%);
+  }
+}
+.boba-btn { width: 36px; height: 36px; bottom: 8px; right: 8px; }
+
+
+
+
+/* ══════════ Press-play intro screen ══════════ */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background: inherit;       
+    background-color: #d98ab9;/* reuses the body's pattern */
+  transition: opacity 0.6s ease;
+}
+#intro-screen { cursor: pointer; }
+#intro-screen.leaving { opacity: 0; pointer-events: none; transition: opacity 0.5s ease 0.45s; }
+#intro-screen.leaving #intro-polaroid { animation: intro-out 0.9s ease-in forwards; }
+@keyframes intro-out {
+  from { transform: translateY(0) rotate(-2deg); }
+  to   { transform: translateY(-110vh) rotate(8deg); }
+}
+
+#intro-polaroid {
+  position: relative;
+  width: min(86vw, 560px);
+  width: min(86vw, calc((100dvh - 48px) * 1080 / 1350), 560px);
+  aspect-ratio: 1080 / 1350;
+  container-type: inline-size;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 12px 28px rgba(60, 10, 40, 0.35));
+  animation: intro-in 0.7s ease-out both;
+}
+
+/* The photo window sits behind the frame and "develops" from black */
+#intro-photo-window {
+  position: absolute;
+  left: 6.02%;
+  top: 9.85%;
+  width: 87.96%;
+  height: 55.26%;
+  overflow: hidden;
+  background: var(--pink-pale);
+  animation: intro-develop 3s ease-in-out 0.6s both;
+}
+#intro-photo-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#intro-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#intro-frame-signed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Only the signature corner is visible, and it starts fully hidden */
+  clip-path: inset(72% 42% 3% 58%);
+}
+#intro-frame-signed.show { animation: intro-sign 1.4s ease-out forwards; }
+@keyframes intro-sign { to { clip-path: inset(72% 0% 3% 58%); } }
+
+#intro-credit {
+    position: absolute;
+  left: 2%;
+  top: 64%;
+  width: 88%;
+  height: 28%;
+  object-fit: contain;
+  clip-path: inset(0 100% 0 0);      /* hidden until it's revealed */
+}
+#intro-credit.show { animation: intro-write 1.4s ease-out forwards; }
+
+#intro-title {
+  position: absolute;
+  left: 4%;
+  top: 66%;
+  width: 94%;
+  height: 28%;
+  object-fit: contain;
+  clip-path: inset(0 100% 0 0);      /* hidden until it's revealed */
+}
+#intro-title.show { animation: intro-write 1.6s ease-out forwards; }
+@keyframes intro-write { to { clip-path: inset(0 0 0 0); } }
+
+#intro-title { transition: opacity 0.5s ease; }
+#intro-title.hide { opacity: 0; }
+
+@keyframes intro-develop {
+  0%   { filter: brightness(0) saturate(0); }
+  45%  { filter: brightness(0.35) saturate(0.25) contrast(1.1); }
+  100% { filter: brightness(1) saturate(1) contrast(1); }
+}
+@keyframes intro-in {
+  from { opacity: 0; transform: translateY(18px) rotate(-2deg) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
+}
+@keyframes intro-cursor { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-polaroid, #intro-photo-window { animation: none; }
+    #intro-title, #intro-title.show { animation: none; clip-path: none; }
+    #intro-screen.leaving #intro-polaroid { animation: none; }
+  #intro-credit { clip-path: none; opacity: 0; }
+  #intro-credit.show { animation: none; opacity: 1; }
+  #intro-frame-signed { clip-path: inset(72% 0% 3% 58%); opacity: 0; }
+  #intro-frame-signed.show { animation: none; opacity: 1; }
+  #intro-title { transition: none; }
+}
+
+
+/* Exit door (back to the portfolio) */
+header { position: relative; }
+#exit-door {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--pink-dark);
+  text-decoration: none;
+  transition: transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+#exit-door img { height: 100%; width: auto; display: block; }
+#exit-door:hover  { transform: translateY(-50%) scale(1.1) rotate(-4deg); }
+#exit-door:active { transform: translateY(-50%) scale(0.95); }
+@media (max-width: 700px) {
+  #exit-door { left: 8px; height: 32px; }
+}
+header h1 img { height: 56px; width: auto; display: block; }
+@media (max-width: 700px) {
+  header h1 img { height: 40px; }
+}

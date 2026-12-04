@@ -73,7 +73,7 @@ gap: 12px; /*vertical text spacing*/
 margin-top: 0;
 width: 180px;/*width of box*/
 z-index: 200;
-padding-top: 20px;
+padding-top: 35px;
 padding-bottom: 8px ;
 margin-left:0;/*moves the entire dropdown*/
 list-style: none;
@@ -354,6 +354,14 @@ user-select: all;
 
 /*individual images*/
 
+/*game info*/
+.play-section {
+  display: flex;
+  justify-content: center;
+  padding: 20px 40px 10px;
+}
+
+
 .image-display {
   display: flex;
   justify-content: center;
@@ -362,8 +370,11 @@ user-select: all;
 }
 
 .image-display img {
-  width: 100%;
-  max-width: 800px;
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  max-height: 65vh;
   height: auto;
   border-radius: 4px;
 }
