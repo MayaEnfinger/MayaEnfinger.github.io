@@ -7,8 +7,10 @@
     <link rel="preload" as="image" href="assets/ui/body_pattern.JPG" />
   <link rel="preload" as="image" href="assets/ui/frames/frame_intro.PNG" />
   <link rel="preload" as="image" href="assets/ui/intro_photo.jpg" />
-  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=3">
+<script src="game.js?v=3"></script>
 </head>
+ 
 <body>
     <!-- Press-play intro screen -->
   <div id="intro-screen">
@@ -38,6 +40,7 @@
     <div id="character-area">
       <div id="character-stage">
         <img id="layer-bg"            class="layer hidden" src="" alt="" />
+        <div id="character-body">
        <img id="layer-hairback"      class="layer hidden" src="" alt="" />
         <img id="layer-wings"         class="layer hidden" src="" alt="" />
         <img id="layer-skin"          class="layer hidden" src="" alt="" />
@@ -56,6 +59,7 @@
         <img id="layer-hairaccessory" class="layer hidden" src="" alt="" />
         <img id="layer-earrings"      class="layer hidden" src="" alt="" />
         <img id="layer-helditem"      class="layer hidden" src="" alt="" />
+          </div>
 
         <!-- Quiet corner "boba" support button — links out to Ko-fi.
              Replace YOUR_KOFI_USERNAME below once ready, and drop your
